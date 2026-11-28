@@ -1,5 +1,5 @@
 import {model ,Schema} from "mongoose";
-
+import bcrypt from "bcrypt"
 const userSchema =new Schema({
     name:{
         type: String,
@@ -57,6 +57,11 @@ const userSchema =new Schema({
         message: 'משתמש יכול להשאיל עד 3 ספרים בלבד בו-זמנית'
       }
     }
+    });
+
+    userSchema.pre("save",async function(next){
+      this.password= await bcrypt.hash(this.password,10)
+      next()
     });
 
 const User=model('User',userSchema);
